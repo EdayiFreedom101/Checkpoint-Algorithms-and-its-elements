@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentence Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="bg-gray-900 text-white flex items-center justify-center min-h-screen"
+  >
+    <div class="bg-gray-800 p-8 rounded-2xl shadow-2xl w-full max-w-md">
+      <h1 class="text-2xl font-bold mb-4 text-center">Sentence Analyzer</h1>
+      <textarea
+        id="inputText"
+        placeholder="Enter a sentence ending with a full stop..."
+        class="w-full p-3 rounded-lg bg-gray-700 text-white focus:outline-none mb-4"
+      ></textarea>
+
+      <button
+        onclick="analyzeSentence()"
+        class="w-full bg-blue-500 hover:bg-blue-600 transition p-3 rounded-lg font-semibold"
+      >
+        Analyze
+      </button>
+
+      <div class="mt-6 space-y-2">
+        <p id="chars">Characters: 0</p>
+        <p id="words">Words: 0</p>
+        <p id="vowels">Vowels: 0</p>
+      </div>
+    </div>
+    <script>
+      function analyzeSentence() {
+        let sentence = document.getElementById("inputText").value;
+
+        let charCount = 0;
+        let wordCount = 1;
+        let vowelCount = 0;
+
+        const vowels = "aeiouAEIOU";
+
+        for (let i = 0; i < sentence.length; i++) {
+          let char = sentence[i];
+
+          charCount++;
+
+          if (char === " ") {
+            wordCount++;
+          }
+
+          if (vowels.includes(char)) {
+            vowelCount++;
+          }
+
+          if (char === ".") {
+            break;
+          }
+        }
+
+        document.getElementById("chars").innerText = "Characters: " + charCount;
+        document.getElementById("words").innerText = "Words: " + wordCount;
+        document.getElementById("vowels").innerText = "Vowels: " + vowelCount;
+      }
+    </script>
+  </body>
+</html>
